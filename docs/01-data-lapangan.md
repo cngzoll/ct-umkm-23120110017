@@ -139,102 +139,87 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Jalur yang dipilih
 
-`<isi: A (narasumber) atau B (transaksi)>`
+A (narasumber).
 
 ### 5.2 Sumber dan izin
 
-`<isi: dari mana data didapat, kapan secara relatif (misalnya PTS−4), bagaimana caranya, izin yang diberikan>`
+Objek pengumpulan data adalah usaha kedai jus yang melayani pembelian minuman berbahan dasar buah.
 
-### 5.3A Narasumber (hapus bagian ini kalau memakai Jalur B)
+Pengumpulan data direncanakan melalui wawancara terhadap tiga narasumber yang terlibat dalam kegiatan penjualan dan pembelian minuman.
+
+Metode: wawancara langsung atau melalui WhatsApp.
+
+Izin: belum diperoleh.
+
+Status: pengumpulan data belum terlaksana. Seluruh rancangan sistem sementara mengacu pada bank kasus UMKM nomor 27.
+
+### 5.3A Narasumber
 
 #### N1
 
 | | |
 |---|---|
-| Peran | `<isi: misalnya pemilik, karyawan, pelanggan tetap>` |
-| Hubungan dengan kasus | `<isi: jenis usahanya dan kenapa relevan dengan kasusmu>` |
-| Cara dan lama | `<isi: tatap muka / telepon / chat, berapa menit>` |
-| Izin | `<isi: ya (lisan) / ya (tertulis di chat)>` |
+| Peran | Calon narasumber: pemilik kedai jus |
+| Hubungan dengan kasus | Mengelola menu, harga, dan kegiatan penjualan minuman |
+| Cara dan lama | Belum terlaksana |
+| Izin | Belum diperoleh |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Apa saja jenis jus dan harga yang dijual selama seminggu terakhir? | Belum tersedia |
+| 2 | Apakah terdapat pilihan ukuran atau bahan tambahan pada pesanan terakhir yang diterima? | Belum tersedia |
+| 3 | Bagaimana cara menghitung harga pada transaksi terakhir? | Belum tersedia |
+| 4 | Apakah pernah terjadi kesalahan perhitungan harga? Jika pernah, bagaimana kejadiannya? | Belum tersedia |
+| 5 | Jenis minuman apa yang paling sering terjual selama seminggu terakhir berdasarkan catatan atau ingatan penjualan? | Belum tersedia |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: belum tersedia.
 
 #### N2
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Calon narasumber: karyawan atau kasir |
+| Hubungan dengan kasus | Menerima pesanan dan menghitung harga minuman |
+| Cara dan lama | Belum terlaksana |
+| Izin | Belum diperoleh |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Bagaimana proses menerima pesanan pelanggan terakhir? | Belum tersedia |
+| 2 | Apa saja pilihan minuman yang diminta pelanggan tersebut? | Belum tersedia |
+| 3 | Bagaimana total harga pesanan tersebut dihitung? | Belum tersedia |
+| 4 | Kendala apa yang terjadi ketika melayani beberapa pelanggan secara bersamaan pada kesempatan terakhir? | Belum tersedia |
+| 5 | Bagaimana transaksi terakhir dicatat setelah pembayaran? | Belum tersedia |
 
-Kutipan langsung: "`<isi>`"
+Kutipan langsung: belum tersedia.
 
 #### N3
 
 | | |
 |---|---|
-| Peran | `<isi>` |
-| Hubungan dengan kasus | `<isi>` |
-| Cara dan lama | `<isi>` |
-| Izin | `<isi>` |
+| Peran | Calon narasumber: pelanggan tetap |
+| Hubungan dengan kasus | Melakukan pemesanan dan pembayaran minuman |
+| Cara dan lama | Belum terlaksana |
+| Izin | Belum diperoleh |
 
 | No | Pertanyaan | Jawaban ringkas |
 |---|---|---|
-| 1 | `<isi>` | `<isi>` |
-| 2 | `<isi>` | `<isi>` |
-| 3 | `<isi>` | `<isi>` |
-| 4 | `<isi>` | `<isi>` |
-| 5 | `<isi>` | `<isi>` |
+| 1 | Minuman apa yang terakhir kali dibeli? | Belum tersedia |
+| 2 | Apakah pada pembelian terakhir tersedia pilihan ukuran atau bahan tambahan? | Belum tersedia |
+| 3 | Berapa total harga yang dibayarkan pada pembelian terakhir? | Belum tersedia |
+| 4 | Bagaimana penjual menyampaikan harga pesanan tersebut? | Belum tersedia |
+| 5 | Apakah pernah mengalami ketidaksesuaian harga atau kesalahan pesanan? Jika pernah, bagaimana kejadiannya? | Belum tersedia |
 
-Kutipan langsung: "`<isi>`"
-
-### 5.3B Transaksi (hapus bagian ini kalau memakai Jalur A)
-
-Ganti judul kolom sesuai kasusmu. Minimal 5 kolom; tambah kolom kalau perlu.
-
-| Kode | `<kolom 1>` | `<kolom 2>` | `<kolom 3>` | `<kolom 4>` | `<kolom 5>` |
-|---|---|---|---|---|---|
-| T01 | | | | | |
-| T02 | | | | | |
-| T03 | | | | | |
-| T04 | | | | | |
-| T05 | | | | | |
-| T06 | | | | | |
-| T07 | | | | | |
-| T08 | | | | | |
-| T09 | | | | | |
-| T10 | | | | | |
-| T11 | | | | | |
-| T12 | | | | | |
-| T13 | | | | | |
-| T14 | | | | | |
-| T15 | | | | | |
-| T16 | | | | | |
-| T17 | | | | | |
-| T18 | | | | | |
-| T19 | | | | | |
-| T20 | | | | | |
+Kutipan langsung: belum tersedia.
 
 ### 5.4 Temuan awal
 
+Temuan awal belum dapat ditetapkan karena proses pengumpulan data belum terlaksana.
+
 | Kode | Temuan | Bukti |
 |---|---|---|
-| TA1 | `<isi>` | `<isi: kode N atau T>` |
-| TA2 | `<isi>` | `<isi>` |
-| TA3 | `<isi>` | `<isi>` |
+| TA1 | Menunggu hasil wawancara | Belum tersedia |
+| TA2 | Menunggu hasil wawancara | Belum tersedia |
+| TA3 | Menunggu hasil wawancara | Belum tersedia |
+
+Catatan: Data simulasi yang digunakan dalam rancangan model data dan algoritma tidak digunakan sebagai bukti data lapangan.
