@@ -5,42 +5,36 @@
 >
 > Kotak petunjuk seperti ini boleh kamu hapus setelah bagiannya terisi.
 
-## 1. Identitas
+# Kedai Jus & Smoothie: Smart Drink Builder
 
-Repo ini harus **Public** dengan nama `ct-umkm-<NIM>`, supaya dosen bisa membukanya tanpa undangan. Nama lengkap tidak perlu ditulis di sini karena sudah ada di Edlink.
+## 1. Identitas
 
 | | |
 |---|---|
-| NIM | `<isi: NIM>` |
-| Nama panggilan (opsional) | `<isi: boleh dikosongkan>` |
-| Repo | `https://github.com/<isi: username>/ct-umkm-<isi: NIM>` |
+| NIM | 23120110017 |
+| Nama panggilan (opsional) | Nabilah |
+| Repo | https://github.com/cngzoll/ct-umkm-23120110017 |
 
 ## 2. Kasus
 
-Salin dari bank studi kasus, lalu tulis ulang masalahnya dengan kalimatmu sendiri.
-
 | | |
 |---|---|
-| Nomor kasus | `<isi: nomor>` |
-| Jenis UMKM | `<isi: jenis UMKM dari bank kasus>` |
-| Kelompok kasus | `<isi: misalnya Antrean & status order>` |
-| Masalah utama (bank kasus) | `<isi: salin persis>` |
-| Masalah utama (kalimatku) | `<isi: satu kalimat yang menyebut siapa yang rugi dan kapan masalah itu terjadi>` |
-| Tantangan Bonus | `<isi: salin dari bank kasus>` |
+| Nomor kasus | 27 |
+| Jenis UMKM | Kedai jus & smoothie |
+| Kelompok kasus | Kasir/POS |
+| Masalah utama (bank kasus) | Kombinasi topping banyak, harga sering salah |
+| Masalah utama (kalimatku) | Penjual dan pelanggan mengalami kerugian akibat kesalahan perhitungan harga ketika pelanggan memesan minuman dengan berbagai pilihan ukuran, buah, dan topping. |
+| Tantangan Bonus | Rekomendasi kombinasi terpopuler dari riwayat pesanan |
 
 ## 3. Data lapangan: rencana dan realisasi
 
-Pilih satu jalur: **minimal 3 narasumber** atau **minimal 20 data transaksi**. Detail dan contoh ada di [`docs/01-data-lapangan.md`](docs/01-data-lapangan.md).
-
-Jalur yang saya pilih: `<isi: narasumber / transaksi>`
+Jalur yang saya pilih: narasumber
 
 | Kode | Siapa (peran, tanpa nama) | Hubungan dengan kasus | Rencana (cara, minggu) | Realisasi |
 |---|---|---|---|---|
-| N1 | `<isi: misalnya pemilik usaha laundry dekat kampus>` | `<isi: UMKM sejenis kasus saya>` | `<isi: tatap muka, PTS−4>` | `<isi: belum / selesai, lihat docs/01>` |
-| N2 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-| N3 | `<isi: peran>` | `<isi: hubungan>` | `<isi: rencana>` | `<isi: realisasi>` |
-
-Kalau memilih jalur transaksi, isi satu baris saja: kode `T`, sumber catatan (misalnya buku nota pemilik), rencana pengambilan, realisasi.
+| N1 | Pemilik kedai minuman | Pengelola usaha | Wawancara, PTS-4 | Belum |
+| N2 | Kasir kedai minuman | Menghitung harga pesanan | Wawancara, PTS-4 | Belum |
+| N3 | Pelanggan kedai minuman | Melakukan pemesanan minuman | Wawancara, PTS-4 | Belum |
 
 ## 4. Tautan
 
