@@ -1,10 +1,3 @@
-# `<isi: nama UMKM>`: `<isi: judul singkat solusi, misalnya "Tiket Servis Digital">`
-
-> [!IMPORTANT]
-> **Isi saat kickoff, lalu jadikan commit pertama kamu.** Bagian yang wajib terisi di commit pertama: **1. Identitas**, **2. Kasus**, dan **3. Data lapangan** (kolom "Rencana" saja). Hapus setiap teks `<isi: ...>` seutuhnya (termasuk tanda `< >`), lalu tulis isianmu sendiri di tempatnya. Bagian lain diisi bertahap sesuai minggu di **Timeline**.
->
-> Kotak petunjuk seperti ini boleh kamu hapus setelah bagiannya terisi.
-
 # Kedai Jus & Smoothie: Smart Drink Builder
 
 ## 1. Identitas
@@ -63,7 +56,7 @@ Cara membuat rilis: buka repo di github.com, klik **Create a new release** di ko
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
 - [ ] **FW1** Builder minuman (ukuran, buah, topping) · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW1** Hitung harga otomatis · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW2** Hitung harga otomatis · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 - [ ] **Bonus** Rekomendasi kombinasi terpopuler dari riwayat pesanan · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 ## 6. Cara menjalankan di komputer sendiri
