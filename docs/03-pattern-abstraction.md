@@ -58,7 +58,7 @@ Abstraksi yang baik terlihat dari apa yang dibuang. Calon yang biasa dibuang: da
 | Kode | Pola | Hitungan | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
 | P1 | Ganti baterai dan ganti tali selesai di hari masuk dan tidak pernah tertukar. | 11 dari 20 tiket selesai di hari masuk (8 baterai, 3 tali); 0 dari 11 tertukar | T01, T03, T05, T07, T09, T10, T12, T14, T17, T18, T20 | Tiket bernomor (FW1) hanya untuk 9 jam yang menginap. |
-| P2 | Janji ambil selalu "dua hari lagi" (Minggu digeser ke Senin), apa pun pekerjaannya. Pekerjaan mesin selalu meleset, kaca tidak pernah. | Janji "dua hari" pada 9 dari 9 jam menginap. Mesin meleset 5 dari 5, lama nyata 3 sampai 4 hari kerja. Kaca meleset 0 dari 4, lama nyata 1 hari kerja | Mesin: T02, T06, T11, T15, T19. Kaca: T04, T08, T13, T16 | Atribut `estimasiHari` per jenis pekerjaan, diambil dari lama terlama yang teramati: mesin 4, kaca 1. Dipakai FW2. |
+| P2 | Janji ambil selalu "dua hari lagi" (Minggu digeser ke Senin), apa pun pekerjaannya. Pekerjaan mesin selalu meleset, kaca tidak pernah. | Janji "dua hari" pada 9 dari 9 jam menginap. Mesin meleset 5 dari 5, lama nyata 3 sampai 4 hari kerja. Kaca meleset 0 dari 4, lama nyata 1 hari kerja | Mesin: T02, T06, T11, T15, T19. Kaca: T04, T08, T13, T16 | Atribut `estimasiHari` per jenis pekerjaan, diambil dari lama terlama yang teramati: mesin 4, kaca 1. Dipakai FW1. |
 | P3 | Semua jam yang tertukar atau hampir tertukar adalah jam menginap berciri analog hitam bertali kulit. | 4 dari 9 jam yang menginap berciri analog hitam bertali kulit, dan keempatnya terlibat dalam 2 kejadian tertukar atau hampir tertukar. 0 dari 11 jam yang selesai di tempat terlibat | Tertukar: T02 dan T06; T15 dan T16. Menginap lain: T04, T08, T11, T13, T19 | Ciri jam tidak bisa menjadi pengenal. Setiap jam menginap diberi `noTiket` unik (FW1). |
 
 ### Model data
@@ -73,7 +73,7 @@ erDiagram
         string ciriJam
         string kodePekerjaan "daftar kode, satu atau lebih"
         date tglMasuk
-        date janjiAmbil "hasil FW2"
+        date janjiAmbil "hasil FW1"
         string status "menginap, siap, diambil"
     }
     JENIS_PEKERJAAN {
@@ -87,17 +87,17 @@ Satu tiket memuat satu atau lebih jenis pekerjaan; satu jenis pekerjaan bisa mun
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| TIKET | `noTiket` (PK) | teks | `D-005` | FW1, FW3, P3 |
-| TIKET | `panggilan` | teks | `Bu Sum` | FW1, FW3 |
+| TIKET | `noTiket` (PK) | teks | `D-005` | FW1, FW2, P3 |
+| TIKET | `panggilan` | teks | `Bu Sum` | FW1, FW2 |
 | TIKET | `noWa` | teks | `628xxxxxxxxxx` (disamarkan di dokumen ini) | Bonus (pesan wa.me) |
 | TIKET | `ciriJam` | teks | `analog perak, rantai` | FW1 (keterangan, bukan pengenal; P3) |
-| TIKET | `kodePekerjaan` | daftar teks | `["MSN", "KCA"]` | FW2 |
-| TIKET | `tglMasuk` | tanggal | Jumat, hari ke-5 | FW2 |
-| TIKET | `janjiAmbil` | tanggal | Rabu, hari ke-10 (hasil FW2) | FW2, FW3 |
-| TIKET | `status` | teks | `menginap` (pilihan: `menginap`, `siap`, `diambil`) | FW3 |
-| JENIS_PEKERJAAN | `kode` (PK) | teks | `MSN` | FW2 |
+| TIKET | `kodePekerjaan` | daftar teks | `["MSN", "KCA"]` | FW1 |
+| TIKET | `tglMasuk` | tanggal | Jumat, hari ke-5 | FW1 |
+| TIKET | `janjiAmbil` | tanggal | Rabu, hari ke-10 (hasil FW1) | FW1, FW2 |
+| TIKET | `status` | teks | `menginap` (pilihan: `menginap`, `siap`, `diambil`) | FW2 |
+| JENIS_PEKERJAAN | `kode` (PK) | teks | `MSN` | FW1 |
 | JENIS_PEKERJAAN | `nama` | teks | `Servis mesin` | FW1 |
-| JENIS_PEKERJAAN | `estimasiHari` | angka | `4` | FW2, P2 |
+| JENIS_PEKERJAAN | `estimasiHari` | angka | `4` | FW1, P2 |
 
 Contoh nilai TIKET diambil dari satu tiket, T11 (tiket menginap kelima, jadi `D-005`). Di aplikasi, tanggal disimpan sebagai tanggal kalender; di dokumen ini ditulis sebagai "hari ke-" supaya cocok dengan data `01`.
 
@@ -108,9 +108,9 @@ Isi tabel `JENIS_PEKERJAAN`: `BAT` ganti baterai 0, `TLI` ganti tali 0, `KCA` ga
 | Hal | Alasan |
 |---|---|
 | Jam yang selesai di tempat (baterai, tali) tidak diberi tiket | P1: 11 dari 20 selesai di hari masuk dan 0 tertukar. Tiket untuk mereka hanya menambah antrean ketik. |
-| Merek dan model jam | Tidak ada di nota dan tidak dibaca FW1 sampai FW3. `ciriJam` cukup sebagai keterangan. |
+| Merek dan model jam | Tidak ada di nota dan tidak dibaca FW1 sampai FW2. `ciriJam` cukup sebagai keterangan. |
 | Pelanggan sebagai entitas sendiri (riwayat servis per orang) | Tidak ada FW yang membutuhkan riwayat. `panggilan` dan `noWa` cukup disimpan di tiket. |
-| Biaya servis | Tetap ditulis di nota kertas Pak Darto. Tidak dibaca FW1 sampai FW3. |
+| Biaya servis | Tetap ditulis di nota kertas Pak Darto. Tidak dibaca FW1 sampai FW2. |
 
 ## 4. Cek sebelum commit
 
@@ -131,8 +131,8 @@ Identifikasi berikut merupakan hipotesis pola berdasarkan studi kasus nomor 27. 
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
 | P1 | Pemesanan minuman melibatkan pemilihan jenis buah dan ukuran. | Belum dihitung | Menunggu data N1 dan N3 | Builder minuman dengan pilihan buah dan ukuran (FW1). |
-| P2 | Penambahan topping dapat menghasilkan variasi kombinasi dan harga minuman. | Belum dihitung | Menunggu data N1 dan N2 | Pemilihan topping opsional dengan harga tambahan (FW2). |
-| P3 | Perbedaan kombinasi pesanan berpotensi menyebabkan kesalahan perhitungan harga. | Belum dihitung | Menunggu data N1, N2, dan N3 | Perhitungan harga otomatis berdasarkan komponen pesanan (FW3). |
+| P2 | Penambahan topping dapat menghasilkan variasi kombinasi dan harga minuman. | Belum dihitung | Menunggu data N1 dan N2 | Pemilihan topping opsional dengan harga tambahan (FW1). |
+| P3 | Perbedaan kombinasi pesanan berpotensi menyebabkan kesalahan perhitungan harga. | Belum dihitung | Menunggu data N1, N2, dan N3 | Perhitungan harga otomatis berdasarkan komponen pesanan (FW2). |
 
 ### 5.2 Model data
 
@@ -186,27 +186,27 @@ Setiap pesanan memiliki satu jenis buah, satu ukuran minuman, serta nol atau leb
 |---|---|---|---|---|
 | BUAH | idBuah (PK) | Teks | B001 | FW1 |
 | BUAH | namaBuah | Teks | Mangga | FW1 |
-| BUAH | hargaDasar | Angka | 12000 | FW3 |
+| BUAH | hargaDasar | Angka | 12000 | FW2 |
 | UKURAN | idUkuran (PK) | Teks | U001 | FW1 |
 | UKURAN | namaUkuran | Teks | Medium | FW1 |
-| UKURAN | hargaTambahan | Angka | 3000 | FW3 |
-| TOPPING | idTopping (PK) | Teks | T001 | FW2 |
-| TOPPING | namaTopping | Teks | Jelly | FW2 |
-| TOPPING | hargaTopping | Angka | 2000 | FW3 |
+| UKURAN | hargaTambahan | Angka | 3000 | FW2 |
+| TOPPING | idTopping (PK) | Teks | T001 | FW1 |
+| TOPPING | namaTopping | Teks | Jelly | FW1 |
+| TOPPING | hargaTopping | Angka | 2000 | FW2 |
 | PESANAN | idPesanan (PK) | Teks | PS001 | Bonus |
 | PESANAN | idBuah | Teks | B001 | FW1, Bonus |
 | PESANAN | idUkuran | Teks | U001 | FW1, Bonus |
-| PESANAN | totalHarga | Angka | 17000 | FW3 |
+| PESANAN | totalHarga | Angka | 17000 | FW2 |
 | PESANAN | tanggalPesanan | Tanggal | 2026-12-13 | Bonus |
-| DETAIL_TOPPING | idDetail (PK) | Teks | DT001 | FW2 |
-| DETAIL_TOPPING | idPesanan | Teks | PS001 | FW2, Bonus |
-| DETAIL_TOPPING | idTopping | Teks | T001 | FW2, FW3, Bonus |
+| DETAIL_TOPPING | idDetail (PK) | Teks | DT001 | FW1 |
+| DETAIL_TOPPING | idPesanan | Teks | PS001 | FW1, Bonus |
+| DETAIL_TOPPING | idTopping | Teks | T001 | FW1, FW2, Bonus |
 
 ### 5.3 Yang sengaja diabaikan
 
 | Hal | Alasan |
 |---|---|
-| Nama lengkap pelanggan | Tidak diperlukan dalam pemilihan minuman maupun perhitungan harga pada FW1 sampai FW3. |
+| Nama lengkap pelanggan | Tidak diperlukan dalam pemilihan minuman maupun perhitungan harga pada FW1 sampai FW2. |
 | Alamat dan nomor telepon pelanggan | Aplikasi tidak mencakup layanan pengantaran sehingga informasi tersebut tidak diperlukan. |
 | Informasi pemasok buah | Pengelolaan pemasok berada di luar cakupan builder minuman dan perhitungan harga. |
 | Kandungan kalori dan nutrisi | Tidak memengaruhi perhitungan harga maupun rekomendasi kombinasi berdasarkan popularitas pesanan. |

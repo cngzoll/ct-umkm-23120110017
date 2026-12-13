@@ -42,7 +42,7 @@ Jalur yang saya pilih: narasumber
 |---|---|
 | Aplikasi live (Netlify) | `<isi saat PAS−6: https://nama-situs.netlify.app>` |
 | Video demo (maksimal 3 menit) | `<isi saat PAS−1: link YouTube unlisted atau Google Drive>` |
-| Timestamp video per FW | `<isi saat PAS−1: menit:detik saat setiap FW mulai tampil, misalnya FW1 0:10, FW2 0:45, FW3 1:30, Bonus 2:20>` |
+| Timestamp video per FW | `<isi saat PAS−1: menit:detik saat setiap FW mulai tampil, misalnya FW1 0:10, FW1 0:45, FW2 1:30, Bonus 2:20>` |
 | Rilis PTS | tag `v-pts` di menu **Releases** repo ini |
 | Rilis PAS | tag `v-pas` di menu **Releases** repo ini |
 
@@ -62,7 +62,7 @@ Cara membuat rilis: buka repo di github.com, klik **Create a new release** di ko
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
 - [ ] **FW1** Builder minuman (ukuran, buah, topping) · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** Hitung harga otomatis · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW1** Hitung harga otomatis · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 - [ ] **Bonus** Rekomendasi kombinasi terpopuler dari riwayat pesanan · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 ## 6. Cara menjalankan di komputer sendiri

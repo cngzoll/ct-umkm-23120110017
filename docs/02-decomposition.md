@@ -13,7 +13,7 @@ Satu pohon masalah dalam Mermaid (`flowchart TD`) yang memenuhi semua aturan ini
 - [ ] **Tingkat 1: minimal 3 node.**
 - [ ] **Setiap node tingkat 1 punya minimal 2 anak** di tingkat 2.
 - [ ] **Setiap cabang tingkat 1 turun sampai tingkat 3** di minimal satu jalurnya.
-- [ ] **Setiap Fitur Wajib muncul di minimal 1 node**, ditandai `(FW1)`, `(FW2)`, dan seterusnya.
+- [ ] **Setiap Fitur Wajib muncul di minimal 1 node**, ditandai `(FW1)`, `(FW1)`, dan seterusnya.
 - [ ] Tabel bukti: **setiap cabang tingkat 1 menyebut minimal 1 kode bukti** dari `01-data-lapangan.md`.
 - [ ] Diagram tampil sebagai gambar di github.com (bukan pesan error atau teks mentah).
 
@@ -38,7 +38,7 @@ Menulis Mermaid:
 ## 3. Contoh pengisian
 
 > [!NOTE]
-> Kasus netral **Servis Jam Tangan Pak Darto**, tidak ada di bank kasus. **Data fiktif untuk keperluan pembelajaran.** Seandainya kasus ini ada di bank kasus, kolom Fitur Wajib-nya berbunyi "Tiket servis bernomor, janji ambil otomatis, daftar jam menginap". Tiga butir itu menjadi **FW1** tiket servis bernomor, **FW2** janji ambil otomatis, **FW3** daftar jam menginap.
+> Kasus netral **Servis Jam Tangan Pak Darto**, tidak ada di bank kasus. **Data fiktif untuk keperluan pembelajaran.** Seandainya kasus ini ada di bank kasus, kolom Fitur Wajib-nya berbunyi "Tiket servis bernomor, janji ambil otomatis, daftar jam menginap". Tiga butir itu menjadi **FW1** tiket servis bernomor, **FW1** janji ambil otomatis, **FW2** daftar jam menginap.
 
 ### Contoh buruk
 
@@ -64,15 +64,15 @@ flowchart TD
     A1 --> A11["1.1.1 Beri nomor tiket unik untuk jam yang menginap (FW1)"]
     B --> B1["2.1 Tentukan lama pengerjaan tiap jenis pekerjaan"]
     B --> B2["2.2 Sampaikan janji ke pelanggan"]
-    B1 --> B11["2.1.1 Hitung janji ambil dalam hari kerja (FW2)"]
+    B1 --> B11["2.1.1 Hitung janji ambil dalam hari kerja (FW1)"]
     C --> C1["3.1 Ketahui jam mana yang sudah siap"]
     C --> C2["3.2 Cocokkan nomor tiket saat jam diambil"]
-    C1 --> C11["3.1.1 Tampilkan jam menginap urut janji ambil (FW3)"]
+    C1 --> C11["3.1.1 Tampilkan jam menginap urut janji ambil (FW2)"]
     classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
     class A11,B11,C11 fw
 ```
 
-Cek aturan: 1 akar yang menyebut siapa yang rugi (pelanggan yang menitipkan jam) dan kapan (saat datang di hari janji ambil); 3 node tingkat 1; masing-masing punya 2 anak; ketiga cabang turun sampai tingkat 3; FW1, FW2, dan FW3 masing-masing muncul di satu node.
+Cek aturan: 1 akar yang menyebut siapa yang rugi (pelanggan yang menitipkan jam) dan kapan (saat datang di hari janji ambil); 3 node tingkat 1; masing-masing punya 2 anak; ketiga cabang turun sampai tingkat 3; FW1, FW1, dan FW2 masing-masing muncul di satu node.
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
@@ -96,33 +96,31 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | Builder minuman berdasarkan jenis buah dan ukuran |
-| FW2 | Pemilihan topping opsional |
-| FW3 | Perhitungan harga pesanan secara otomatis |
+| FW1 | Builder minuman (ukuran, buah, topping) |
+| FW1 | Hitung harga otomatis |
+
 
 ### 5.2 Pohon masalah
 
-Pohon masalah berikut merupakan rancangan awal berdasarkan kasus nomor 27 pada bank kasus UMKM. Rancangan ini masih memerlukan validasi melalui pengumpulan data lapangan.
-
-```mermaid
+``mermaid
 flowchart TD
     R["Penjual dan pelanggan mengalami kerugian akibat kesalahan perhitungan harga ketika pelanggan memesan minuman dengan berbagai pilihan ukuran, buah, dan topping."]
     R --> A["1. Pemilihan minuman"]
     R --> B["2. Pemilihan topping"]
     R --> C["3. Perhitungan harga"]
-    
+
     A --> A1["1.1 Tentukan jenis buah"]
     A --> A2["1.2 Tentukan ukuran minuman"]
-    A1 --> A11["1.1.1 Catat pilihan buah dan ukuran melalui builder minuman (FW1)"]
-    
+    A1 --> A11["1.1.1 Catat pilihan buah dan ukuran (FW1)"]
+
     B --> B1["2.1 Identifikasi pilihan topping"]
     B --> B2["2.2 Tentukan harga setiap topping"]
-    B1 --> B11["2.1.1 Catat topping yang dipilih atau tanpa topping (FW2)"]
-    
+    B1 --> B11["2.1.1 Catat pilihan topping opsional (FW1)"]
+
     C --> C1["3.1 Hitung harga dasar dan tambahan"]
     C --> C2["3.2 Konfirmasi total harga kepada pelanggan"]
-    C1 --> C11["3.1.1 Hitung total harga pesanan secara otomatis (FW3)"]
-    
+    C1 --> C11["3.1.1 Hitung total harga otomatis (FW1)"]
+
     classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
     class A11,B11,C11 fw
 ```

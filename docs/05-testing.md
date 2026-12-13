@@ -35,13 +35,13 @@ Kalau kamu menulis uji otomatis untuk fungsi milikmu di folder `tests/`, jalanka
 | ID | Fitur | Langkah/Input | Hasil yang diharapkan | Hasil aktual | Lulus/Gagal | Tindak lanjut |
 |---|---|---|---|---|---|---|
 | U01 | FW1 | Buat 3 tiket (D-001, D-002, D-003). Hapus D-002. Buat 1 tiket baru. | Tiket baru D-004; tidak ada dua tiket bernomor sama | D-004 | Lulus | |
-| U02 | FW2 (tepi) | Tiket masuk Sabtu, pekerjaan Ganti kaca (K2) | Janji ambil Senin | Senin | Lulus | |
-| U03 | FW2 (tepi) | Tiket masuk Rabu, pekerjaan Servis mesin dan Ganti kaca (K3) | Janji ambil Senin (lama 4 hari kerja) | Selasa | Gagal | Kode menjumlahkan estimasi (4 + 1 = 5 hari), padahal pseudocode memakai MAKS. Diperbaiki di commit `<hash>`. Uji ulang: Senin, Lulus. Dicatat di journal J07. |
-| U04 | FW2 (tepi) | Klik Simpan tanpa memilih pekerjaan (K1) | Pesan "Pilih minimal satu pekerjaan"; tiket tidak tersimpan | Pesan muncul, jumlah tiket tetap | Lulus | |
-| U05 | FW3 | Hari ini Selasa. Tiket belum diambil: D-004 janji Senin (menginap), D-005 janji Kamis (menginap), D-006 janji Selasa (siap). Buka daftar. | Urutan D-004, D-006, D-005; D-004 bertanda Terlambat | Sesuai harapan | Lulus | |
+| U02 | FW1 (tepi) | Tiket masuk Sabtu, pekerjaan Ganti kaca (K2) | Janji ambil Senin | Senin | Lulus | |
+| U03 | FW1 (tepi) | Tiket masuk Rabu, pekerjaan Servis mesin dan Ganti kaca (K3) | Janji ambil Senin (lama 4 hari kerja) | Selasa | Gagal | Kode menjumlahkan estimasi (4 + 1 = 5 hari), padahal pseudocode memakai MAKS. Diperbaiki di commit `<hash>`. Uji ulang: Senin, Lulus. Dicatat di journal J07. |
+| U04 | FW1 (tepi) | Klik Simpan tanpa memilih pekerjaan (K1) | Pesan "Pilih minimal satu pekerjaan"; tiket tidak tersimpan | Pesan muncul, jumlah tiket tetap | Lulus | |
+| U05 | FW2 | Hari ini Selasa. Tiket belum diambil: D-004 janji Senin (menginap), D-005 janji Kamis (menginap), D-006 janji Selasa (siap). Buka daftar. | Urutan D-004, D-006, D-005; D-004 bertanda Terlambat | Sesuai harapan | Lulus | |
 | U06 | FW1 | Buat tiket D-007. Muat ulang halaman, lalu tutup dan buka lagi browser. Buat 1 tiket baru. | D-007 masih ada; tiket baru D-008 | D-007 ada; tiket baru D-008 | Lulus | |
 
-Cek minimum: 6 kasus uji; 3 kasus tepi (U02, U03, U04); FW1 diuji di U01 dan U06, FW2 di U02 sampai U04, FW3 di U05; satu kasus Gagal dengan tindak lanjut.
+Cek minimum: 6 kasus uji; 3 kasus tepi (U02, U03, U04); FW1 diuji di U01 dan U06, FW1 di U02 sampai U04, FW2 di U05; satu kasus Gagal dengan tindak lanjut.
 
 ## 4. Cek sebelum commit
 

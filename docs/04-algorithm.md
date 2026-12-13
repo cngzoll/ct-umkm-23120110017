@@ -7,7 +7,7 @@
 
 ## 1. Yang harus ada
 
-Untuk **setiap** Fitur Wajib (FW1, FW2, dan seterusnya, sama dengan README bagian 5), ada empat bagian:
+Untuk **setiap** Fitur Wajib (FW1, FW1, dan seterusnya, sama dengan README bagian 5), ada empat bagian:
 
 - [ ] **Input dan output**: data apa yang masuk (nama atribut dari `03`) dan apa yang keluar, termasuk pesan galat.
 - [ ] **1 flowchart Mermaid** dengan node `Mulai` dan `Selesai`, dan **minimal 1 keputusan** (belah ketupat) yang punya **tepat 2 cabang berlabel** (misalnya `Ya` dan `Tidak`).
@@ -49,9 +49,9 @@ Kasus tepi di sini menjadi bahan kasus uji di `05-testing.md`.
 ## 3. Contoh pengisian
 
 > [!NOTE]
-> Kasus netral **Servis Jam Tangan Pak Darto**. **Data fiktif untuk keperluan pembelajaran.** Contoh ini hanya menunjukkan **satu** fitur (FW2), dan FW2 juga dipilih untuk uji tangan karena paling rumit. File milikmu memuat empat bagian untuk **setiap** FW, ditambah satu uji tangan.
+> Kasus netral **Servis Jam Tangan Pak Darto**. **Data fiktif untuk keperluan pembelajaran.** Contoh ini hanya menunjukkan **satu** fitur (FW1), dan FW1 juga dipilih untuk uji tangan karena paling rumit. File milikmu memuat empat bagian untuk **setiap** FW, ditambah satu uji tangan.
 
-### FW2 · Janji ambil otomatis
+### FW1 · Janji ambil otomatis
 
 **Input:** `tglMasuk` (tanggal), `kodePekerjaan` (daftar kode), tabel `JENIS_PEKERJAAN` (`kode`, `estimasiHari`).
 **Output:** `janjiAmbil` (tanggal), atau pesan galat. Kios tutup hari Minggu, jadi lama pengerjaan dihitung dalam hari kerja.
@@ -112,7 +112,7 @@ HITUNG_JANJI_AMBIL(tglMasuk, kodePekerjaan, JENIS_PEKERJAAN)
 | K2 | Masuk Sabtu, pekerjaan `KCA` (1 hari) | `janjiAmbil` = Senin, Minggu dilewati | Kios tutup Minggu (`01`) |
 | K3 | Pekerjaan `MSN` dan `KCA` sekaligus | `lama` = 4, bukan 5 | Pola P2 dan tiket T11 |
 
-**Uji tangan (FW2, fitur paling rumit):** masuk Rabu, `kodePekerjaan` = `["MSN", "KCA"]`
+**Uji tangan (FW1, fitur paling rumit):** masuk Rabu, `kodePekerjaan` = `["MSN", "KCA"]`
 
 | Langkah | `lama` | `janjiAmbil` | `sisa` |
 |---|---|---|---|
@@ -141,7 +141,9 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · Builder minuman berdasarkan jenis buah dan ukuran
+### FW1 · Builder minuman (ukuran, buah, topping)
+
+#### A. Pemilihan jenis buah dan ukuran
 
 **Input:**
 - `idBuah` (teks)
@@ -183,7 +185,7 @@ PILIH_MINUMAN(idBuah, idUkuran, BUAH, UKURAN)
 | K1 | idBuah kosong | Pesan galat; pilihan tidak disimpan | FW1: jenis buah wajib dipilih |
 | K2 | idUkuran tidak tersedia | Pesan galat; pilihan tidak disimpan | FW1: ukuran harus valid |
 
-### FW2 · Pemilihan topping opsional
+### B· Pemilihan topping opsional
 
 **Input:**
 - Daftar pilihan `idTopping` (daftar teks)
@@ -229,11 +231,11 @@ PILIH_TOPPING(daftarPilihan, TOPPING)
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K3 | Daftar topping kosong | Pesanan tetap valid tanpa topping | FW2: topping bersifat opsional |
+| K3 | Daftar topping kosong | Pesanan tetap valid tanpa topping | FW1: topping bersifat opsional |
 | K4 | Topping yang sama dipilih dua kali | Pesan galat; pilihan ditolak | Aturan rancangan: satu pilihan per jenis topping |
-| K5 | idTopping tidak tersedia | Pesan galat; pilihan ditolak | FW2: topping harus tersedia |
+| K5 | idTopping tidak tersedia | Pesan galat; pilihan ditolak | FW1: topping harus tersedia |
 
-### FW3 · Perhitungan harga pesanan secara otomatis
+### FW2· Perhitungan harga pesanan secara otomatis
 
 **Input:**
 - `idBuah` (teks)
@@ -303,12 +305,13 @@ HITUNG_HARGA(idBuah, idUkuran, daftarPilihan, BUAH, UKURAN, TOPPING)
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K6 | Minuman tanpa topping | Total hanya hargaDasar + hargaTambahan | FW2 dan FW3 |
+| K6 | Minuman tanpa topping | Total hanya hargaDasar + hargaTambahan | FW1 dan FW2 |
 | K7 | Harga topping negatif | Pesan galat; total tidak dihitung | Aturan validasi harga |
-| K8 | Memilih beberapa topping berbeda | Seluruh harga topping dijumlahkan | FW3: perhitungan harga otomatis |
+| K8 | Memilih beberapa topping berbeda | Seluruh harga topping dijumlahkan | FW2: perhitungan harga otomatis |
 | K9 | Harga tambahan ukuran Rp0 | Pesanan tetap valid | Aturan rancangan: ukuran dasar tanpa biaya tambahan |
 
-### Uji tangan: FW3
+### Uji tangan: FW2
+
 
 Simulasi ini menggunakan harga contoh, bukan harga hasil wawancara atau transaksi nyata.
 
