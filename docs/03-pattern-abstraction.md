@@ -126,46 +126,88 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 ### 5.1 Pola
 
+Identifikasi berikut merupakan hipotesis pola berdasarkan studi kasus nomor 27. Seluruh pola masih memerlukan validasi melalui data lapangan.
+
 | Kode | Pola | Hitungan ("x dari y") | Bukti | Akibat untuk desain |
 |---|---|---|---|---|
-| P1 | `<isi>` | `<isi>` | `<isi: kode N atau T>` | `<isi: FW, atribut, atau aturan>` |
-| P2 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| P3 | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| P1 | Pemesanan minuman melibatkan pemilihan jenis buah dan ukuran. | Belum dihitung | Menunggu data N1 dan N3 | Builder minuman dengan pilihan buah dan ukuran (FW1). |
+| P2 | Penambahan topping dapat menghasilkan variasi kombinasi dan harga minuman. | Belum dihitung | Menunggu data N1 dan N2 | Pemilihan topping opsional dengan harga tambahan (FW2). |
+| P3 | Perbedaan kombinasi pesanan berpotensi menyebabkan kesalahan perhitungan harga. | Belum dihitung | Menunggu data N1, N2, dan N3 | Perhitungan harga otomatis berdasarkan komponen pesanan (FW3). |
 
 ### 5.2 Model data
 
-Diagram (dianjurkan). Ganti nama entitas dan atribut:
+Model data berikut merupakan rancangan awal aplikasi. Seluruh contoh nilai dan harga merupakan data simulasi, bukan hasil pengumpulan data lapangan.
 
 ```mermaid
 erDiagram
-    ENTITAS_A ||--o{ ENTITAS_B : "isi hubungan"
-    ENTITAS_A {
-        string kodeA PK
-        string atribut2
-        int atribut3
+    BUAH ||--o{ PESANAN : "dipilih dalam"
+    UKURAN ||--o{ PESANAN : "dipilih dalam"
+    PESANAN ||--o{ DETAIL_TOPPING : "memiliki"
+    TOPPING ||--o{ DETAIL_TOPPING : "dipilih sebagai"
+
+    BUAH {
+        string idBuah PK
+        string namaBuah
+        int hargaDasar
     }
-    ENTITAS_B {
-        string kodeB PK
-        string kodeA
-        date atribut3
+
+    UKURAN {
+        string idUkuran PK
+        string namaUkuran
+        int hargaTambahan
+    }
+
+    TOPPING {
+        string idTopping PK
+        string namaTopping
+        int hargaTopping
+    }
+
+    PESANAN {
+        string idPesanan PK
+        string idBuah FK
+        string idUkuran FK
+        int totalHarga
+        date tanggalPesanan
+    }
+
+    DETAIL_TOPPING {
+        string idDetail PK
+        string idPesanan FK
+        string idTopping FK
     }
 ```
 
-Hubungan antarentitas (satu kalimat): `<isi>`
+Hubungan antarentitas:
+
+Setiap pesanan memiliki satu jenis buah, satu ukuran minuman, serta nol atau lebih topping. Satu jenis buah, ukuran, dan topping dapat digunakan dalam banyak pesanan.
 
 | Entitas | Atribut | Tipe | Contoh nilai | Dipakai oleh |
 |---|---|---|---|---|
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi: FW, Bonus, atau pola>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` (PK) | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` | `<isi>` | `<isi>` | `<isi>` |
+| BUAH | idBuah (PK) | Teks | B001 | FW1 |
+| BUAH | namaBuah | Teks | Mangga | FW1 |
+| BUAH | hargaDasar | Angka | 12000 | FW3 |
+| UKURAN | idUkuran (PK) | Teks | U001 | FW1 |
+| UKURAN | namaUkuran | Teks | Medium | FW1 |
+| UKURAN | hargaTambahan | Angka | 3000 | FW3 |
+| TOPPING | idTopping (PK) | Teks | T001 | FW2 |
+| TOPPING | namaTopping | Teks | Jelly | FW2 |
+| TOPPING | hargaTopping | Angka | 2000 | FW3 |
+| PESANAN | idPesanan (PK) | Teks | PS001 | Bonus |
+| PESANAN | idBuah | Teks | B001 | FW1, Bonus |
+| PESANAN | idUkuran | Teks | U001 | FW1, Bonus |
+| PESANAN | totalHarga | Angka | 17000 | FW3 |
+| PESANAN | tanggalPesanan | Tanggal | 2026-12-13 | Bonus |
+| DETAIL_TOPPING | idDetail (PK) | Teks | DT001 | FW2 |
+| DETAIL_TOPPING | idPesanan | Teks | PS001 | FW2, Bonus |
+| DETAIL_TOPPING | idTopping | Teks | T001 | FW2, FW3, Bonus |
 
 ### 5.3 Yang sengaja diabaikan
 
-| Hal | Alasan (tunjuk data, pola, atau FW) |
+| Hal | Alasan |
 |---|---|
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
-| `<isi>` | `<isi>` |
+| Nama lengkap pelanggan | Tidak diperlukan dalam pemilihan minuman maupun perhitungan harga pada FW1 sampai FW3. |
+| Alamat dan nomor telepon pelanggan | Aplikasi tidak mencakup layanan pengantaran sehingga informasi tersebut tidak diperlukan. |
+| Informasi pemasok buah | Pengelolaan pemasok berada di luar cakupan builder minuman dan perhitungan harga. |
+| Kandungan kalori dan nutrisi | Tidak memengaruhi perhitungan harga maupun rekomendasi kombinasi berdasarkan popularitas pesanan. |
+| Metode pembayaran | Fokus fitur wajib adalah pemilihan kombinasi minuman dan perhitungan harga, bukan pemrosesan pembayaran. |

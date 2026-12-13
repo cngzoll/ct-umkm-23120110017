@@ -96,35 +96,41 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Kode | Fitur Wajib (sama dengan README bagian 5) |
 |---|---|
-| FW1 | `<isi>` |
-| FW2 | `<isi>` |
-| FW3 | `<isi>` |
+| FW1 | Builder minuman berdasarkan jenis buah dan ukuran |
+| FW2 | Pemilihan topping opsional |
+| FW3 | Perhitungan harga pesanan secara otomatis |
 
 ### 5.2 Pohon masalah
 
-Ganti label di bawah ini. Tambah node sesuai kebutuhan; jumlah di kerangka ini adalah batas minimum.
+Pohon masalah berikut merupakan rancangan awal berdasarkan kasus nomor 27 pada bank kasus UMKM. Rancangan ini masih memerlukan validasi melalui pengumpulan data lapangan.
 
 ```mermaid
 flowchart TD
-    R["isi: masalah utama dengan kalimatmu"]
-    R --> A["1. isi"]
-    R --> B["2. isi"]
-    R --> C["3. isi"]
-    A --> A1["1.1 isi"]
-    A --> A2["1.2 isi"]
-    A1 --> A11["1.1.1 isi"]
-    B --> B1["2.1 isi"]
-    B --> B2["2.2 isi"]
-    B1 --> B11["2.1.1 isi"]
-    C --> C1["3.1 isi"]
-    C --> C2["3.2 isi"]
-    C1 --> C11["3.1.1 isi"]
+    R["Penjual dan pelanggan mengalami kerugian akibat kesalahan perhitungan harga ketika pelanggan memesan minuman dengan berbagai pilihan ukuran, buah, dan topping."]
+    R --> A["1. Pemilihan minuman"]
+    R --> B["2. Pemilihan topping"]
+    R --> C["3. Perhitungan harga"]
+    
+    A --> A1["1.1 Tentukan jenis buah"]
+    A --> A2["1.2 Tentukan ukuran minuman"]
+    A1 --> A11["1.1.1 Catat pilihan buah dan ukuran melalui builder minuman (FW1)"]
+    
+    B --> B1["2.1 Identifikasi pilihan topping"]
+    B --> B2["2.2 Tentukan harga setiap topping"]
+    B1 --> B11["2.1.1 Catat topping yang dipilih atau tanpa topping (FW2)"]
+    
+    C --> C1["3.1 Hitung harga dasar dan tambahan"]
+    C --> C2["3.2 Konfirmasi total harga kepada pelanggan"]
+    C1 --> C11["3.1.1 Hitung total harga pesanan secara otomatis (FW3)"]
+    
+    classDef fw fill:#e6f4ea,stroke:#1e7d32,color:#000
+    class A11,B11,C11 fw
 ```
 
 ### 5.3 Bukti setiap cabang tingkat 1
 
 | Cabang tingkat 1 | Bukti dari `01` |
 |---|---|
-| 1. `<isi>` | `<isi: kode N atau T, dan kejadiannya>` |
-| 2. `<isi>` | `<isi>` |
-| 3. `<isi>` | `<isi>` |
+| 1. Pemilihan minuman | Belum tersedia. Direncanakan melalui wawancara N1 dan N3 mengenai pilihan buah dan ukuran minuman. |
+| 2. Pemilihan topping | Belum tersedia. Direncanakan melalui wawancara N1 dan N2 mengenai ketersediaan topping dan harga tambahan. |
+| 3. Perhitungan harga | Belum tersedia. Direncanakan melalui wawancara N1, N2, dan N3 mengenai proses perhitungan harga serta kemungkinan kesalahan transaksi. |

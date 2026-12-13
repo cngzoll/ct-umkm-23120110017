@@ -141,50 +141,198 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan di seluruh file (K1, K2, dan seterusnya). Uji tangan ditulis sekali saja, di bagian paling bawah.
 
-### FW1 · `<isi: nama fitur>`
+### FW1 · Builder minuman berdasarkan jenis buah dan ukuran
 
-**Input:** `<isi: nama atribut dari 03 dan tipenya>`
-**Output:** `<isi: hasil dan pesan galat>`
+**Input:**
+- `idBuah` (teks)
+- `idUkuran` (teks)
+- Data BUAH
+- Data UKURAN
+
+**Output:**
+- Pilihan buah dan ukuran yang valid.
+- Pesan galat apabila pilihan kosong atau tidak tersedia.
 
 **Flowchart**
 
 ```mermaid
 flowchart TD
-    S(["Mulai"]) --> I["isi: baca input"]
-    I --> D1{"isi: keputusan?"}
-    D1 -- "Ya" --> A1["isi: langkah"]
-    D1 -- "Tidak" --> A2["isi: langkah"]
-    A1 --> X(["Selesai"])
-    A2 --> X
+    S(["Mulai"]) --> I["Baca idBuah dan idUkuran"]
+    I --> D{"Buah dan ukuran tersedia dalam data?"}
+    D -- "Ya" --> A["Simpan pilihan idBuah dan idUkuran"]
+    D -- "Tidak" --> E["Tampilkan galat: Pilihan buah atau ukuran tidak valid"]
+    A --> X(["Selesai"])
+    E --> X
 ```
 
 **Pseudocode**
 
 ```text
-NAMA_PROSES(input)
-  isi
+PILIH_MINUMAN(idBuah, idUkuran, BUAH, UKURAN)
+    JIKA idBuah tidak ada di BUAH ATAU
+         idUkuran tidak ada di UKURAN MAKA
+        KEMBALIKAN galat "Pilihan buah atau ukuran tidak valid"
+
+    KEMBALIKAN idBuah, idUkuran
 ```
 
 **Kasus tepi**
 
 | ID | Kasus | Hasil yang diharapkan | Sumber aturan |
 |---|---|---|---|
-| K1 | `<isi>` | `<isi>` | `<isi>` |
+| K1 | idBuah kosong | Pesan galat; pilihan tidak disimpan | FW1: jenis buah wajib dipilih |
+| K2 | idUkuran tidak tersedia | Pesan galat; pilihan tidak disimpan | FW1: ukuran harus valid |
 
-### FW2 · `<isi: nama fitur>`
+### FW2 · Pemilihan topping opsional
 
-`<isi: salin empat bagian seperti FW1>`
+**Input:**
+- Daftar pilihan `idTopping` (daftar teks)
+- Data TOPPING
 
-### FW3 · `<isi: nama fitur>`
+**Output:**
+- Daftar topping yang valid, termasuk pilihan tanpa topping.
+- Pesan galat apabila topping tidak tersedia atau dipilih dua kali.
 
-`<isi: salin empat bagian seperti FW1>`
+**Flowchart**
 
-### Uji tangan: FW `<isi: nomor FW yang paling rumit>`
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca daftar pilihan idTopping"]
+    I --> L["Siapkan daftar topping kosong"]
+    L --> D1{"Masih ada idTopping yang belum diperiksa?"}
+    D1 -- "Ya" --> D2{"idTopping tersedia dan belum dipilih?"}
+    D2 -- "Ya" --> A["Tambahkan idTopping ke daftar"]
+    A --> D1
+    D2 -- "Tidak" --> E["Tampilkan galat: Topping tidak valid atau duplikat"]
+    E --> X(["Selesai"])
+    D1 -- "Tidak" --> O["Kembalikan daftar topping"]
+    O --> X
+```
 
-Input yang dicoba: `<isi>`
+**Pseudocode**
 
-| Langkah | `<variabel 1>` | `<variabel 2>` |
+```text
+PILIH_TOPPING(daftarPilihan, TOPPING)
+    daftarTopping ← []
+
+    UNTUK SETIAP idTopping DALAM daftarPilihan
+        JIKA idTopping tidak ada di TOPPING ATAU
+             idTopping sudah ada di daftarTopping MAKA
+            KEMBALIKAN galat "Topping tidak valid atau duplikat"
+
+        TAMBAHKAN idTopping ke daftarTopping
+
+    KEMBALIKAN daftarTopping
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K3 | Daftar topping kosong | Pesanan tetap valid tanpa topping | FW2: topping bersifat opsional |
+| K4 | Topping yang sama dipilih dua kali | Pesan galat; pilihan ditolak | Aturan rancangan: satu pilihan per jenis topping |
+| K5 | idTopping tidak tersedia | Pesan galat; pilihan ditolak | FW2: topping harus tersedia |
+
+### FW3 · Perhitungan harga pesanan secara otomatis
+
+**Input:**
+- `idBuah` (teks)
+- `idUkuran` (teks)
+- Daftar pilihan `idTopping` (daftar teks)
+- `hargaDasar` (angka)
+- `hargaTambahan` (angka)
+- `hargaTopping` (angka)
+
+**Output:**
+- `totalHarga` (angka).
+- Pesan galat apabila pilihan atau harga tidak valid.
+
+**Rumus:**
+
+totalHarga = hargaDasar + hargaTambahan + jumlah seluruh hargaTopping
+
+**Flowchart**
+
+```mermaid
+flowchart TD
+    S(["Mulai"]) --> I["Baca pilihan buah, ukuran, dan topping"]
+    I --> D1{"Pilihan valid dan seluruh harga bilangan bulat tidak negatif?"}
+    D1 -- "Tidak" --> E["Tampilkan galat: Pilihan atau harga tidak valid"]
+    E --> X(["Selesai"])
+    D1 -- "Ya" --> A["totalHarga = hargaDasar + hargaTambahan"]
+    A --> D2{"Masih ada topping yang belum dihitung?"}
+    D2 -- "Ya" --> B["totalHarga = totalHarga + hargaTopping"]
+    B --> D2
+    D2 -- "Tidak" --> O["Tampilkan totalHarga"]
+    O --> X
+```
+
+**Pseudocode**
+
+```text
+HITUNG_HARGA(idBuah, idUkuran, daftarPilihan, BUAH, UKURAN, TOPPING)
+    hasilMinuman ← PILIH_MINUMAN(idBuah, idUkuran, BUAH, UKURAN)
+    daftarTopping ← PILIH_TOPPING(daftarPilihan, TOPPING)
+
+    JIKA hasilMinuman atau daftarTopping berupa galat MAKA
+        KEMBALIKAN galat "Pilihan atau harga tidak valid"
+
+    hargaDasar ← BUAH[idBuah].hargaDasar
+    hargaTambahan ← UKURAN[idUkuran].hargaTambahan
+
+    JIKA hargaDasar atau hargaTambahan bukan bilangan bulat
+         ATAU bernilai negatif MAKA
+        KEMBALIKAN galat "Pilihan atau harga tidak valid"
+
+    UNTUK SETIAP idTopping DALAM daftarTopping
+        hargaTopping ← TOPPING[idTopping].hargaTopping
+        JIKA hargaTopping bukan bilangan bulat
+             ATAU bernilai negatif MAKA
+            KEMBALIKAN galat "Pilihan atau harga tidak valid"
+
+    totalHarga ← hargaDasar + hargaTambahan
+
+    UNTUK SETIAP idTopping DALAM daftarTopping
+        hargaTopping ← TOPPING[idTopping].hargaTopping
+        totalHarga ← totalHarga + hargaTopping
+
+    KEMBALIKAN totalHarga
+```
+
+**Kasus tepi**
+
+| ID | Kasus | Hasil yang diharapkan | Sumber aturan |
+|---|---|---|---|
+| K6 | Minuman tanpa topping | Total hanya hargaDasar + hargaTambahan | FW2 dan FW3 |
+| K7 | Harga topping negatif | Pesan galat; total tidak dihitung | Aturan validasi harga |
+| K8 | Memilih beberapa topping berbeda | Seluruh harga topping dijumlahkan | FW3: perhitungan harga otomatis |
+| K9 | Harga tambahan ukuran Rp0 | Pesanan tetap valid | Aturan rancangan: ukuran dasar tanpa biaya tambahan |
+
+### Uji tangan: FW3
+
+Simulasi ini menggunakan harga contoh, bukan harga hasil wawancara atau transaksi nyata.
+
+**Input yang dicoba:**
+
+| Komponen | Pilihan | Harga |
 |---|---|---|
-| `<isi>` | | |
+| Buah | Mangga (B001) | Rp12.000 |
+| Ukuran | Medium (U001) | Rp3.000 |
+| Topping 1 | Jelly (T001) | Rp2.000 |
+| Topping 2 | Boba (T002) | Rp3.000 |
 
-Output: `<isi>`
+**Langkah perhitungan:**
+
+| Langkah | Harga komponen | totalHarga |
+|---|---:|---:|
+| Validasi buah dan ukuran | Valid | - |
+| Validasi pilihan topping | Valid | - |
+| Validasi seluruh harga | Valid | - |
+| Hitung hargaDasar + hargaTambahan | 12000 + 3000 | 15000 |
+| Tambahkan hargaTopping Jelly | 2000 | 17000 |
+| Tambahkan hargaTopping Boba | 3000 | 20000 |
+| Tidak ada topping tersisa | 0 | 20000 |
+
+**Output:** totalHarga = Rp20.000.
+
+Hasil simulasi menunjukkan bahwa algoritma dapat menghitung total harga minuman berdasarkan pilihan buah, ukuran, dan beberapa topping secara otomatis.
