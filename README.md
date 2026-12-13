@@ -59,20 +59,11 @@ Cara membuat rilis: buka repo di github.com, klik **Create a new release** di ko
 
 ## 5. Fitur Wajib
 
-Salin Fitur Wajib dari bank kasus **apa adanya**: setiap butir yang dipisah koma di kolom Fitur Wajib menjadi satu FW (FW1, FW2, dan seterusnya), dengan urutan yang sama. Koma di dalam tanda kurung bukan pemisah, karena isi kurung adalah rincian butir itu. Label sebelum titik dua (misalnya "POS sederhana:") adalah judul, jadi hitung butirnya sesudah titik dua. Tanda `+`, `&`, dan `/` menyambung bagian dari butir yang sama. Jangan memecah satu butir menjadi beberapa FW, dan jangan menggabungkan butir. Kode FW yang sama dipakai di semua file `docs/`. Perbarui status setiap kali kamu commit.
-
 Status: **Belum** · **Sedang dikerjakan** · **Selesai** (berjalan di link live) · **Teruji** (lulus kasus uji di `docs/05-testing.md`).
 
-- [ ] **FW1** `<isi: butir pertama Fitur Wajib>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW2** `<isi: butir kedua>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **FW3** `<isi: butir ketiga>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-- [ ] **Bonus** `<isi: Tantangan Bonus, opsional>` · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
-
-Jumlah baris FW mengikuti jumlah butir di bank kasus; tambah atau hapus baris kalau jumlahnya bukan tiga. Tantangan Bonus opsional: menambah nilai PAS sampai 10 poin, dengan nilai akhir PAS maksimal 100. Bonus hanya dihitung kalau semua FW berjalan di link live. Centang kotak `[x]` hanya kalau status sudah **Teruji**, lalu ganti `(diisi PAS−2)` dengan kode kasus ujinya, misalnya `U01, U04`.
-
-Contoh satu baris yang sudah selesai (kasus netral, bukan dari bank kasus). Hapus contoh ini setelah kamu paham formatnya:
-
-- [x] **FW1** Tiket servis bernomor · Status: `Teruji` · Kasus uji: `U01, U06`
+- [ ] **FW1** Builder minuman (ukuran, buah, topping) · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **FW2** Hitung harga otomatis · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
+- [ ] **Bonus** Rekomendasi kombinasi terpopuler dari riwayat pesanan · Status: `Belum` · Kasus uji: `(diisi PAS−2)`
 
 ## 6. Cara menjalankan di komputer sendiri
 
@@ -195,19 +186,14 @@ Semua angka adalah **batas bawah** ("minimal"), kecuali durasi video dan ukuran 
 
 ## 11. Pernyataan penggunaan AI
 
-**Wajib, cukup singkat.** Isi sebelum rilis `v-pts`, lalu perbarui sebelum rilis `v-pas`.
-
-> [!NOTE]
-> AI boleh dipakai (tool apa saja), dengan syarat setiap pemakaian penting tercatat di [`docs/prompt-journal.md`](docs/prompt-journal.md). Saat tanya jawab PAS kamu menjelaskan kodemu sendiri **tanpa AI**. Kalau tidak bisa, komponen Demo dinilai maksimal 50%.
-
 | | |
 |---|---|
-| Tool AI yang saya pakai | `<isi: nama tool>` |
-| Saya pakai untuk | `<isi: misalnya menyusun pertanyaan wawancara, mengecek pseudocode, menulis kode awal FW2>` |
-| Tidak saya pakai untuk | `<isi: misalnya mengarang jawaban narasumber atau data transaksi>` |
-| Jumlah entri journal / kesalahan AI ditemukan | `<isi: misalnya 6 entri / 3 kesalahan>` |
+| Tool AI yang saya pakai | ChatGPT (OpenAI) |
+| Saya pakai untuk | Memahami instruksi tugas, menyusun pertanyaan wawancara, melakukan dekomposisi masalah, merancang model data, menyusun flowchart dan pseudocode, serta simulasi algoritma. |
+| Tidak saya pakai untuk | Mengarang jawaban narasumber, kutipan wawancara, data transaksi, dan bukti pengumpulan data lapangan. |
+| Jumlah entri journal / kesalahan AI ditemukan | Belum difinalisasi. |
 
-Pernyataan: `<isi: satu atau dua kalimatmu sendiri bahwa kamu memahami isi repo ini dan bisa menjelaskannya tanpa AI>`
+Pernyataan: Saya menggunakan AI sebagai alat bantu penyusunan blueprint. Saya bertanggung jawab untuk memeriksa dan memahami hasil rancangan agar dapat menjelaskannya kembali secara mandiri tanpa bantuan AI.
 
 ## 12. Privasi
 
