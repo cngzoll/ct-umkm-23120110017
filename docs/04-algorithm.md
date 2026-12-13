@@ -160,10 +160,17 @@ Salin blok FW di bawah ini sekali untuk setiap FW. Nomori kasus tepi berurutan d
 ```mermaid
 flowchart TD
     S(["Mulai"]) --> I["Baca idBuah dan idUkuran"]
-    I --> D{"Buah dan ukuran tersedia dalam data?"}
-    D -- "Ya" --> A["Simpan pilihan idBuah dan idUkuran"]
-    D -- "Tidak" --> E["Tampilkan galat: Pilihan buah atau ukuran tidak valid"]
-    A --> X(["Selesai"])
+    I --> D1{"Buah dan ukuran valid?"}
+    D1 -- "Tidak" --> E["Tampilkan pesan galat"]
+    D1 -- "Ya" --> T["Baca daftar pilihan topping"]
+    T --> L["Siapkan daftar topping kosong"]
+    L --> D2{"Masih ada topping yang belum diperiksa?"}
+    D2 -- "Ya" --> D3{"Topping tersedia dan tidak duplikat?"}
+    D3 -- "Tidak" --> E
+    D3 -- "Ya" --> A["Tambahkan topping ke daftar"]
+    A --> D2
+    D2 -- "Tidak" --> O["Kembalikan pilihan buah, ukuran, dan topping"]
+    O --> X(["Selesai"])
     E --> X
 ```
 

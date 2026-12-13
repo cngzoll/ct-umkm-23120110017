@@ -146,6 +146,147 @@ Semua yang ada di bawah judul ini adalah isianmu, dan hanya bagian ini yang dipe
 
 | Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
 |---|---|---|---|
+| PTS | 5 | J02; J04 dan J05 menunggu penerapan koreksi | Decomposition, Pattern Recognition, Abstraction, Algorithm Design, Evaluation |
+| PAS | 0 | Belum dilaksanakan | - |
+
+### Fase PTS
+
+#### J01 · Identifikasi kebutuhan proyek UMKM
+
+**Tanggal:** 13 Desember 2026
+
+**Tujuan:** Memahami studi kasus kedai jus dan smoothie serta kebutuhan sistem yang akan dirancang.
+
+**Prompt:**
+
+> (tool AI: ChatGPT) dosen aku kasih pilihan kayak gini
+
+Prompt disertai tabel bank kasus UMKM dari dosen.
+
+**Ringkasan jawaban AI:** AI mengidentifikasi kasus nomor 27, yaitu kedai jus dan smoothie. AI mengusulkan aplikasi builder minuman dengan pilihan buah, ukuran, topping, serta perhitungan harga otomatis.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Konsep tersebut sesuai dengan fitur wajib pada bank kasus nomor 27. Harga yang digunakan dalam contoh aplikasi merupakan data simulasi, bukan harga berdasarkan pengumpulan data lapangan. Konsep digunakan dalam README.md dan rancangan sistem.
+
+**Pilar CT:** Decomposition
+
+#### J02 · Pembagian fitur wajib
+
+**Tanggal:** 13 Desember 2026
+
+**Tujuan:** Menentukan pembagian fitur wajib yang digunakan dalam seluruh dokumentasi proyek.
+
+**Prompt:**
+
+> (tool AI: ChatGPT) ini jipp
+
+Prompt disertai isi README.md bagian 4 sampai 12 untuk diperiksa.
+
+**Ringkasan jawaban AI:** Sebelumnya AI membagi fitur wajib menjadi tiga, yaitu pemilihan buah dan ukuran, pemilihan topping, serta perhitungan harga otomatis. Setelah membaca aturan README, AI menemukan bahwa pembagian tersebut tidak sesuai dengan ketentuan dosen.
+
+**Penilaian saya:** salah
+
+**Koreksi & alasan:** Berdasarkan README.md bagian 5, koma di dalam tanda kurung tidak digunakan sebagai pemisah fitur. Bank kasus nomor 27 memuat dua fitur wajib, yaitu:
+
+- FW1: Builder minuman (ukuran, buah, topping).
+- FW2: Hitung harga otomatis.
+
+Bukti pemeriksaan adalah aturan pemisahan fitur pada README.md bagian 5 dan kolom Fitur Wajib pada bank kasus nomor 27.
+
+Koreksi diterapkan pada README.md, 02-decomposition.md, 03-pattern-abstraction.md, dan 04-algorithm.md.
+
+**Pilar CT:** Evaluation
+
+#### J03 · Perbedaan kondisi lapangan dan studi kasus
+
+**Tanggal:** 13 Desember 2026
+
+**Tujuan:** Menyesuaikan rancangan aplikasi dengan kondisi awal objek UMKM.
+
+**Prompt:**
+
+> (tool AI: ChatGPT) kan aku belum sempet wawancara yaa jip, ini aku ambil nya toko jus tapi ga ada topping2an deh setau aku, gimana yaa
+
+**Ringkasan jawaban AI:** AI menyarankan agar kondisi nyata kedai dibedakan dari rancangan pengembangan sistem. Fitur topping tetap direncanakan sebagai pilihan opsional untuk memenuhi kebutuhan studi kasus dosen.
+
+**Penilaian saya:** benar
+
+**Koreksi & alasan:** Ketersediaan topping belum dikonfirmasi melalui wawancara. Oleh karena itu, fitur topping diposisikan sebagai usulan pengembangan, bukan sebagai fakta kondisi usaha. Data harga dan kombinasi minuman yang digunakan dalam rancangan merupakan simulasi.
+
+Pendekatan ini digunakan pada 03-pattern-abstraction.md.
+
+**Pilar CT:** Abstraction
+
+#### J04 · Validasi rancangan masalah
+
+**Tanggal:** 13 Desember 2026
+
+**Tujuan:** Memeriksa kesesuaian pernyataan masalah dengan bukti yang tersedia.
+
+**Prompt:**
+
+> (tool AI: ChatGPT) okee boleh jipp, berarti yang tadi gimana jip? lewatin dulu tah?
+
+**Ringkasan jawaban AI:** AI menyarankan menunda pengumpulan data lapangan dan melanjutkan penyusunan rancangan decomposition. Pada rancangan README sebelumnya, AI menggunakan kalimat yang menyatakan bahwa penjual dan pelanggan mengalami kerugian.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Pernyataan kerugian belum dapat dipastikan terjadi pada objek penelitian karena wawancara belum dilakukan. Bank kasus hanya memberikan masalah umum berupa kombinasi topping yang banyak dan kesalahan harga.
+
+Bukti pemeriksaan: tabel realisasi wawancara pada README.md bagian 3 masih berstatus Belum dan belum tersedia bukti kejadian pada 01-data-lapangan.md.
+
+Koreksinya adalah membedakan masalah berdasarkan bank kasus dari fakta lapangan yang sudah terverifikasi. Tambahkan keterangan bahwa rumusan masalah masih merupakan rancangan awal pada README.md bagian 2.
+
+Status penerapan koreksi: perlu diperiksa sebelum rilis PTS.
+
+**Pilar CT:** Pattern Recognition
+
+#### J05 · Pemeriksaan struktur algoritma
+
+**Tanggal:** 13 Desember 2026
+
+**Tujuan:** Memastikan algoritma sesuai dengan pembagian fitur wajib dan kriteria penilaian PTS.
+
+**Prompt:**
+
+> (tool AI: ChatGPT) udaah jip lanjutt, eh iya ini btw kamu kan liat panduannya yaa, ini kita kerjain yang bagian pts nya ajaa yaa jip
+
+**Ringkasan jawaban AI:** AI menghasilkan tiga flowchart dan tiga pseudocode untuk pemilihan buah dan ukuran, pemilihan topping, serta perhitungan harga. Setelah pembagian fitur dikoreksi, AI menyarankan menggabungkan pemilihan buah, ukuran, dan topping ke dalam FW1.
+
+**Penilaian saya:** kurang
+
+**Koreksi & alasan:** Mengubah kode fitur saja belum menghasilkan satu flowchart terpadu untuk FW1. Pemilihan buah, ukuran, dan topping masih terpisah dalam dua diagram.
+
+Bukti pemeriksaan: README.md bagian 9 meminta satu flowchart untuk setiap fitur wajib. Setelah koreksi pembagian fitur, terdapat dua fitur wajib, sehingga perlu disusun dua flowchart utama.
+
+Koreksinya adalah menggabungkan validasi buah, ukuran, dan topping dalam satu flowchart FW1. FW2 tetap berisi algoritma perhitungan harga otomatis.
+
+Uji tangan FW2 menggunakan harga simulasi:
+
+- Harga dasar mangga: Rp12.000.
+- Tambahan ukuran Medium: Rp3.000.
+- Topping Jelly: Rp2.000.
+- Topping Boba: Rp3.000.
+- Total: Rp20.000.
+
+Perhitungan: 12000 + 3000 + 2000 + 3000 = 20000.
+
+File yang perlu diperbaiki: 04-algorithm.md.
+
+Status penerapan koreksi: perlu diperiksa sebelum rilis PTS.
+
+**Pilar CT:** Algorithm Design
+
+### Fase PAS
+
+Belum dilaksanakan. Entri fase PAS akan ditambahkan setelah rilis v-pts.
+
+
+### Rekap
+
+| Fase | Jumlah entri | Kesalahan AI dikoreksi (kode entri) | Pilar CT yang tercakup |
+|---|---|---|---|
 | PTS | `<isi>` | `<isi: misalnya J02, J03, J05>` | `<isi: anjuran 3 pilar atau lebih>` |
 | PAS | `<isi>` | `<isi>` | `<isi>` |
 

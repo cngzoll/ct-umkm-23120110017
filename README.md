@@ -16,6 +16,7 @@
 | Repo | https://github.com/cngzoll/ct-umkm-23120110017 |
 
 ## 2. Kasus
+Rumusan masalah di atas disusun berdasarkan bank kasus nomor 27 dan merupakan rancangan awal yang belum divalidasi melalui pengumpulan data lapangan. Fitur topping merupakan usulan pengembangan sistem.
 
 | | |
 |---|---|
